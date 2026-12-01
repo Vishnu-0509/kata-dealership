@@ -21,8 +21,11 @@ const backendEnv = {
 const serverProcess = spawn('node', ['dist/server.js'], {
   cwd: path.resolve(rootDir, 'backend'),
   env: backendEnv,
-  stdio: 'inherit',
+  stdio: ['ignore', 'pipe', 'pipe'],
 });
+
+serverProcess.stdout.on('data', (d) => process.stdout.write(d));
+serverProcess.stderr.on('data', (d) => process.stderr.write(d));
 
 serverProcess.on('error', (err) => {
   console.error('Failed to start server:', err);
@@ -30,7 +33,7 @@ serverProcess.on('error', (err) => {
 });
 
 // Wait for health endpoint
-async function waitForHealth(retries = 25) {
+async function waitForHealth(retries = 30) {
   for (let i = 0; i < retries; i++) {
     try {
       const res = await fetch(`http://127.0.0.1:${port}/api/health`);
@@ -58,6 +61,7 @@ async function main() {
 
   function handleData(chunk) {
     const text = chunk.toString();
+    process.stdout.write(text);
     const match = text.match(/https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com/);
     if (match && !tunnelUrl) {
       tunnelUrl = match[0];
