@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:11,712
+Finally, our framework offers glass-box explainability without post-hoc tools, reporting membership degrees, fired rules, uncertainty bounds, and natural-language justifications.
+
+2
+00:00:11,662 --> 00:00:19,787
+Both MATLAB validation scripts and the live Python Flask web application are open-source and publicly deployed for reproducibility.
+
+3
+00:00:19,787 --> 00:00:20,675
+Thank you.
+

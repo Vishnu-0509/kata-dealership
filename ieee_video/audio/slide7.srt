@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:13,112
+To test noise robustness, we ran a Monte Carlo study across forty, thirty, twenty, and ten decibel signal-to-noise ratios with fifty realizations per profile, totaling two hundred thousand evaluations.
+
+2
+00:00:13,062 --> 00:00:27,762
+Interval Type-2 beat Type-1 at every noise level, reducing Root Mean Squared Error by eleven point six percent under realistic twenty decibel noise and twelve point zero percent at ten decibels, with p less than zero point zero zero one.
+
