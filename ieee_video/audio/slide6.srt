@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:05,862
+We validated both systems across six experiments on one thousand synthetic faculty profiles.
+
+2
+00:00:05,812 --> 00:00:15,975
+Type-1 and Interval Type-2 achieved nearly identical mean grades, eighty point zero two versus seventy-nine point one five, confirming rubric fidelity.
+
+3
+00:00:15,975 --> 00:00:21,787
+Research Contribution strongly leads output correlation at r equals zero point eight five eight.
+
+4
+00:00:21,787 --> 00:00:29,050
+Across ten extreme edge cases, the Interval Type-2 confidence band captured the expected output in nine out of ten cases.
+

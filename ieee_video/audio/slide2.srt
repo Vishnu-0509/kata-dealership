@@ -1,0 +1,16 @@
+1
+00:00:00,100 --> 00:00:07,050
+Faculty performance evaluation informs high-stakes decisions like promotion, tenure, and resource allocation.
+
+2
+00:00:07,000 --> 00:00:15,000
+Static weighted-sum rubrics treat scores as exact, making borderline profiles sensitive to measurement error and reviewer subjectivity.
+
+3
+00:00:15,000 --> 00:00:22,662
+Conversely, black-box machine learning models lack interpretability, and post-hoc explanations only approximate their reasoning.
+
+4
+00:00:22,662 --> 00:00:28,412
+We need an evaluation framework that is noise-robust, monotonic, and explainable by design.
+

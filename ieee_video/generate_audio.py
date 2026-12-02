@@ -1,19 +1,22 @@
 import asyncio
 import json
 import os
+import re
+import subprocess
 import edge_tts
+import imageio_ffmpeg
 
-VOICE = "en-US-AndrewNeural"  # Clear, natural academic male voice
+VOICE = "en-US-AndrewNeural"
 
 SLIDES = [
     {
         "id": "slide1",
         "title": "Title & Overview",
         "text": (
-            "Hello, and welcome to our presentation on An Explainable and Uncertainty-Aware "
+            "Welcome to our presentation on An Explainable and Uncertainty-Aware "
             "Hierarchical Fuzzy Inference Framework for Robust Faculty Performance Evaluation, "
-            "featuring a comparative analysis of Type-1 and Interval Type-2 fuzzy systems. "
-            "This work is authored by Yerasi Krishna Narasimha Reddy, Anna Merine George, "
+            "comparing Type-1 and Interval Type-2 fuzzy systems. "
+            "This research is authored by Yerasi Krishna Narasimha Reddy, Anna Merine George, "
             "Mary Ann George, Susan G Varghese, and Ciji Pearl Kurian."
         ),
     },
@@ -21,109 +24,109 @@ SLIDES = [
         "id": "slide2",
         "title": "Motivation & Research Gaps",
         "text": (
-            "In academia, faculty performance evaluation drives high-stakes decisions such as "
-            "promotion, tenure, and resource allocation across teaching, research, and administration. "
-            "Traditional weighted-sum rubrics treat scores as exact numbers, making profiles near "
-            "grade boundaries highly sensitive to measurement error and reviewer subjectivity. "
-            "On the other hand, black-box machine learning models achieve high accuracy but lack "
-            "inherent interpretability, and post-hoc tools only approximate their reasoning. "
-            "To bridge this gap, we need a framework that is simultaneously noise-robust, "
-            "monotonic, and explainable by design."
+            "Faculty performance evaluation informs high-stakes decisions like promotion, tenure, "
+            "and resource allocation. Static weighted-sum rubrics treat scores as exact, making "
+            "borderline profiles sensitive to measurement error and reviewer subjectivity. "
+            "Conversely, black-box machine learning models lack interpretability, and post-hoc "
+            "explanations only approximate their reasoning. We need an evaluation framework that "
+            "is noise-robust, monotonic, and explainable by design."
         ),
     },
     {
         "id": "slide3",
         "title": "Two-Stage Hierarchical Architecture",
         "text": (
-            "A flat fuzzy system with five inputs and four linguistic terms each would require "
-            "four to the power of five, or one thousand twenty-four rules, making it impractical "
-            "to verify and interpret. Our framework solves this rule explosion using a two-stage "
-            "hierarchical zero-order Sugeno architecture. "
-            "Stage one evaluates Teaching Score from three equally weighted inputs: Academic "
-            "Management, Student Exam Performance, and Continuous Learning, using sixty-four rules. "
-            "Stage two combines that Teaching Score with Activity Coordination and Research "
-            "Contribution, applying a research-focused weight of zero point five zero, also with "
-            "sixty-four rules. Both Type-1 and Interval Type-2 variants share this exact "
-            "one-hundred-twenty-eight-rule base, generated via weighted-average mapping with "
-            "zero monotonicity violations across all four thousand ninety-six rule pairs per stage."
+            "A flat five-input fuzzy system with four terms each requires one thousand twenty-four "
+            "rules, creating rule explosion. Our two-stage hierarchical Sugeno architecture solves "
+            "this with one hundred twenty-eight rules total. "
+            "Stage one maps Academic Management, Student Exam Performance, and Continuous Learning "
+            "with equal weights into a Teaching Score using sixty-four rules. "
+            "Stage two combines Teaching Score with Activity Coordination and Research Contribution, "
+            "giving research a weight of zero point five zero, using another sixty-four rules. "
+            "Both Type-1 and Interval Type-2 share this identical rule base, verified to have zero "
+            "monotonicity violations across all four thousand ninety-six rule pairs per stage."
         ),
     },
     {
         "id": "slide4",
         "title": "Membership Functions & Footprint of Uncertainty",
         "text": (
-            "Every input is partitioned into four smooth overlapping linguistic terms: Low, "
-            "Moderate, High, and Very High. While a Type-1 fuzzy system assigns a single crisp "
-            "membership degree, our Interval Type-2 configuration introduces a Footprint of Uncertainty "
-            "bounded by an Upper and Lower Membership Function. "
-            "Based on a diagnostic sweep across ten candidate widths, we selected delta equals six, "
-            "producing an average Performance Grade uncertainty band of fourteen point four points. "
-            "This captures evaluator ambiguity without making the output uninformative."
+            "Each input is divided into four overlapping linguistic terms: Low, Moderate, High, "
+            "and Very High. Unlike Type-1 single-value memberships, Interval Type-2 introduces a "
+            "Footprint of Uncertainty between Upper and Lower Membership Functions. "
+            "From a diagnostic sweep over ten widths, delta equals six gave the optimal balance, "
+            "yielding a mean Performance Grade interval width of fourteen point four points."
         ),
     },
     {
         "id": "slide5",
         "title": "Hybrid Defuzzification Strategy",
         "text": (
-            "A core methodological contribution of this work is separating the crisp decision "
-            "from the uncertainty interval. Standard Karnik-Mendel type-reduction can introduce "
-            "small non-monotonic jumps at discrete switch points. Therefore, we compute the crisp "
-            "grade using closed-form Nie-Tan averaging of the lower and upper firing strengths, "
-            "preserving smooth monotonic behavior. Meanwhile, Karnik-Mendel type-reduction is "
-            "retained exclusively to compute the left and right uncertainty bounds, y-L and y-R, "
-            "giving decision-makers a calibrated confidence band."
+            "A key contribution of this work is decoupling the crisp decision from the uncertainty "
+            "interval. Pure Karnik-Mendel type-reduction can produce non-monotonic dips at discrete "
+            "switch points. Therefore, we compute the crisp grade using closed-form Nie-Tan averaging "
+            "of the lower and upper firing strengths, while retaining Karnik-Mendel exclusively to "
+            "compute the confidence interval y-L to y-R."
         ),
     },
     {
         "id": "slide6",
         "title": "Validation Suite & Fidelity",
         "text": (
-            "We evaluated both systems using a reproducible suite of six experiments on one "
-            "thousand synthetic faculty profiles. Output distributions for Type-1 and Interval "
-            "Type-2 remain nearly identical, with mean Performance Grades of eighty point zero two "
-            "and seventy-nine point one five, proving no loss of rubric fidelity. "
-            "Correlation and sensitivity analyses confirm that Research Contribution appropriately "
-            "dominates the final grade, with a Pearson correlation above zero point eight five. "
-            "Furthermore, across ten extreme edge-case profiles in face validation, the Interval "
-            "Type-2 uncertainty band successfully captured the expected constant in nine out of ten cases."
+            "We validated both systems across six experiments on one thousand synthetic faculty "
+            "profiles. Type-1 and Interval Type-2 achieved nearly identical mean grades, eighty point "
+            "zero two versus seventy-nine point one five, confirming rubric fidelity. "
+            "Research Contribution strongly leads output correlation at r equals zero point eight five "
+            "eight. Across ten extreme edge cases, the Interval Type-2 confidence band captured the "
+            "expected output in nine out of ten cases."
         ),
     },
     {
         "id": "slide7",
         "title": "Monte Carlo Noise Robustness",
         "text": (
-            "To measure robustness under realistic input noise, we performed a large-scale Monte "
-            "Carlo study across four signal-to-noise ratios: forty, thirty, twenty, and ten decibels, "
-            "running fifty noise realizations per profile, totaling two hundred thousand evaluations. "
-            "Interval Type-2 outperformed Type-1 at every noise level. Under realistic twenty-decibel "
-            "evaluation noise, Interval Type-2 reduced Root Mean Squared Error by eleven point six "
-            "percent, and by twelve point zero percent at ten decibels, with statistical "
-            "significance p less than zero point zero zero one."
+            "To test noise robustness, we ran a Monte Carlo study across forty, thirty, twenty, and "
+            "ten decibel signal-to-noise ratios with fifty realizations per profile, totaling two "
+            "hundred thousand evaluations. Interval Type-2 beat Type-1 at every noise level, "
+            "reducing Root Mean Squared Error by eleven point six percent under realistic twenty "
+            "decibel noise and twelve point zero percent at ten decibels, with p less than zero "
+            "point zero zero one."
         ),
     },
     {
         "id": "slide8",
-        "title": "Built-in Explainability & Open-Source Deployment",
+        "title": "Built-in Explainability & Deployment",
         "text": (
-            "Beyond accuracy, our framework provides glass-box explainability with no post-hoc "
-            "approximations. For any faculty profile, the inference engine reports input membership "
-            "degrees, fired rules with firing strengths, the confidence interval, and a "
-            "natural-language explanation. "
-            "The validated MATLAB scripts and Python Flask web application are open-source and "
-            "deployed online for live verification. Thank you for watching."
+            "Finally, our framework offers glass-box explainability without post-hoc tools, "
+            "reporting membership degrees, fired rules, uncertainty bounds, and natural-language "
+            "justifications. Both MATLAB validation scripts and the live Python Flask web "
+            "application are open-source and publicly deployed for reproducibility. Thank you."
         ),
     },
 ]
+
+def get_duration(ffmpeg_exe, path):
+    proc = subprocess.run(
+        [ffmpeg_exe, "-i", path],
+        capture_output=True,
+        text=True,
+    )
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", proc.stderr)
+    if not m:
+        return 0.0
+    h, mn, s = int(m.group(1)), int(m.group(2)), float(m.group(3))
+    return h * 3600 + mn * 60 + s
 
 async def main():
     out_dir = os.path.dirname(os.path.abspath(__file__))
     audio_dir = os.path.join(out_dir, "audio")
     os.makedirs(audio_dir, exist_ok=True)
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
     metadata = []
+    total_dur = 0.0
     for slide in SLIDES:
         mp3_path = os.path.join(audio_dir, f"{slide['id']}.mp3")
-        sub_path = os.path.join(audio_dir, f"{slide['id']}.json")
         communicate = edge_tts.Communicate(slide["text"], VOICE, rate="+0%")
         submaker = edge_tts.SubMaker()
         with open(mp3_path, "wb") as f:
@@ -132,19 +135,22 @@ async def main():
                     f.write(chunk["data"])
                 elif chunk["type"] in ("WordBoundary", "SentenceBoundary"):
                     submaker.feed(chunk)
-        # Save SRT as well
         srt_path = os.path.join(audio_dir, f"{slide['id']}.srt")
         with open(srt_path, "w", encoding="utf-8") as sf:
             sf.write(submaker.get_srt())
+        dur = get_duration(ffmpeg_exe, mp3_path)
+        total_dur += dur
         metadata.append({
             "id": slide["id"],
             "title": slide["title"],
             "text": slide["text"],
             "mp3": mp3_path,
             "srt": srt_path,
+            "duration": round(dur, 3),
         })
-        print(f"Generated {slide['id']} ({len(slide['text'].split())} words)")
+        print(f"Generated {slide['id']}: {len(slide['text'].split())} words, {dur:.2f}s", flush=True)
 
+    print(f"Total narration audio: {total_dur:.2f}s ({total_dur/60:.2f} min)", flush=True)
     with open(os.path.join(audio_dir, "slides_meta.json"), "w", encoding="utf-8") as mf:
         json.dump(metadata, mf, indent=2)
 

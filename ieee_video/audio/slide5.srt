@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:05,250
+A key contribution of this work is decoupling the crisp decision from the uncertainty interval.
+
+2
+00:00:05,200 --> 00:00:10,500
+Pure Karnik-Mendel type-reduction can produce non-monotonic dips at discrete switch points.
+
+3
+00:00:10,500 --> 00:00:21,650
+Therefore, we compute the crisp grade using closed-form Nie-Tan averaging of the lower and upper firing strengths, while retaining Karnik-Mendel exclusively to compute the confidence interval y-L to y-R.
+

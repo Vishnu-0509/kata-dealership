@@ -1,0 +1,20 @@
+1
+00:00:00,100 --> 00:00:07,112
+A flat five-input fuzzy system with four terms each requires one thousand twenty-four rules, creating rule explosion.
+
+2
+00:00:07,062 --> 00:00:12,900
+Our two-stage hierarchical Sugeno architecture solves this with one hundred twenty-eight rules total.
+
+3
+00:00:12,900 --> 00:00:21,725
+Stage one maps Academic Management, Student Exam Performance, and Continuous Learning with equal weights into a Teaching Score using sixty-four rules.
+
+4
+00:00:21,725 --> 00:00:32,100
+Stage two combines Teaching Score with Activity Coordination and Research Contribution, giving research a weight of zero point five zero, using another sixty-four rules.
+
+5
+00:00:32,100 --> 00:00:42,937
+Both Type-1 and Interval Type-2 share this identical rule base, verified to have zero monotonicity violations across all four thousand ninety-six rule pairs per stage.
+

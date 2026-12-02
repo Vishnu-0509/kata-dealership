@@ -1,0 +1,12 @@
+1
+00:00:00,100 --> 00:00:07,050
+Each input is divided into four overlapping linguistic terms: Low, Moderate, High, and Very High.
+
+2
+00:00:07,000 --> 00:00:15,587
+Unlike Type-1 single-value memberships, Interval Type-2 introduces a Footprint of Uncertainty between Upper and Lower Membership Functions.
+
+3
+00:00:15,587 --> 00:00:25,187
+From a diagnostic sweep over ten widths, delta equals six gave the optimal balance, yielding a mean Performance Grade interval width of fourteen point four points.
+

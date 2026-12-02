@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:12,325
+Welcome to our presentation on An Explainable and Uncertainty-Aware Hierarchical Fuzzy Inference Framework for Robust Faculty Performance Evaluation, comparing Type-1 and Interval Type-2 fuzzy systems.
+
+2
+00:00:12,275 --> 00:00:21,325
+This research is authored by Yerasi Krishna Narasimha Reddy, Anna Merine George, Mary Ann George, Susan G Varghese, and Ciji Pearl Kurian.
+
