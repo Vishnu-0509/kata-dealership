@@ -419,8 +419,8 @@ def build_slide3_layers(assets_dir):
     d1.text((160, 560), "Equal Rule Weights: w = [1/3, 1/3, 1/3]  |  Consequents: [20, 45, 65, 85]", font=F_SMALL, fill=(190, 225, 255, 255))
 
     d1.line([492, 622, 492, 660], fill=NAVY + (255,), width=3)
-    draw_rounded_rect(d1, [260, 660, 725, 720], radius=12, fill=TEAL_LIGHT + (255,), outline=TEAL + (255,), width=2)
-    d1.text((295, 676), "Intermediate Output: Teaching Score (0–100)", font=F_BODY_B, fill=TEAL + (255,))
+    draw_rounded_rect(d1, [205, 660, 780, 720], radius=12, fill=TEAL_LIGHT + (255,), outline=TEAL + (255,), width=2)
+    d1.text((235, 676), "Intermediate Output: Teaching Score (0–100)", font=F_BODY_B, fill=TEAL + (255,))
 
     # Layer 2: Stage 2 Diagram (right)
     l2 = make_layer()
@@ -449,7 +449,7 @@ def build_slide3_layers(assets_dir):
     d2.text((1115, 676), "Final Performance Grade: Poor → Excellent (0–100)", font=F_BODY_B, fill=NAVY + (255,))
 
     # Arrow connecting Stage 1 to Stage 2
-    d2.line([725, 690, 945, 690, 945, 370, 988, 370], fill=TEAL + (255,), width=4)
+    d2.line([780, 690, 945, 690, 945, 370, 988, 370], fill=TEAL + (255,), width=4)
     d2.polygon([(978, 362), (978, 378), (994, 370)], fill=TEAL + (255,))
 
     # Layer 3: Monotonic Rule Base Verification
@@ -519,7 +519,7 @@ def build_slide4_layers(assets_dir):
     d3 = ImageDraw.Draw(l3)
     draw_rounded_rect(d3, [1220, 510, W - 56, 865], radius=16, fill=NAVY + (255,))
     d3.text((1250, 536), "Diagnostic Sweep for FOU Width δ", font=F_CARD_TITLE, fill=(125, 211, 252, 255))
-    d3.text((1250, 582), "Candidates: δ ∈ {2, 3, 4, 5, 6, 7, 8, 10, 12, 15}", font=F_SMALL, fill=WHITE + (255,))
+    d3.text((1250, 582), "Candidates: δ in {2, 3, 4, 5, 6, 7, 8, 10, 12, 15}", font=F_SMALL, fill=WHITE + (255,))
     draw_rounded_rect(d3, [1250, 628, W - 86, 760], radius=12, fill=BLUE + (255,))
     d3.text((1275, 644), "Selected Optimal:  δ = 6", font=F_HDR, fill=WHITE + (255,))
     d3.text((1275, 700), "Mean Uncertainty Band Width: 14.38 pts", font=F_BODY_B, fill=(224, 242, 254, 255))
