@@ -1,0 +1,8 @@
+file 'f:/Kata/ieee_video/assets/seg_1.wav'
+file 'f:/Kata/ieee_video/assets/seg_2.wav'
+file 'f:/Kata/ieee_video/assets/seg_3.wav'
+file 'f:/Kata/ieee_video/assets/seg_4.wav'
+file 'f:/Kata/ieee_video/assets/seg_5.wav'
+file 'f:/Kata/ieee_video/assets/seg_6.wav'
+file 'f:/Kata/ieee_video/assets/seg_7.wav'
+file 'f:/Kata/ieee_video/assets/seg_8.wav'

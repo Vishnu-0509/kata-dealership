@@ -1,0 +1,103 @@
+1
+00:00:00,450 --> 00:00:12,675
+Welcome to our presentation on An Explainable and Uncertainty-Aware Hierarchical Fuzzy Inference Framework for Robust Faculty Performance Evaluation, comparing Type-1 and Interval Type-2 fuzzy systems.
+
+2
+00:00:12,625 --> 00:00:21,675
+This research is authored by Yerasi Krishna Narasimha Reddy, Anna Merine George, Mary Ann George, Susan G Varghese, and Ciji Pearl Kurian.
+
+3
+00:00:22,690 --> 00:00:29,640
+Faculty performance evaluation informs high-stakes decisions like promotion, tenure, and resource allocation.
+
+4
+00:00:29,590 --> 00:00:37,590
+Static weighted-sum rubrics treat scores as exact, making borderline profiles sensitive to measurement error and reviewer subjectivity.
+
+5
+00:00:37,590 --> 00:00:45,252
+Conversely, black-box machine learning models lack interpretability, and post-hoc explanations only approximate their reasoning.
+
+6
+00:00:45,252 --> 00:00:51,002
+We need an evaluation framework that is noise-robust, monotonic, and explainable by design.
+
+7
+00:00:52,010 --> 00:00:59,022
+A flat five-input fuzzy system with four terms each requires one thousand twenty-four rules, creating rule explosion.
+
+8
+00:00:58,972 --> 00:01:04,810
+Our two-stage hierarchical Sugeno architecture solves this with one hundred twenty-eight rules total.
+
+9
+00:01:04,810 --> 00:01:13,635
+Stage one maps Academic Management, Student Exam Performance, and Continuous Learning with equal weights into a Teaching Score using sixty-four rules.
+
+10
+00:01:13,635 --> 00:01:24,010
+Stage two combines Teaching Score with Activity Coordination and Research Contribution, giving research a weight of zero point five zero, using another sixty-four rules.
+
+11
+00:01:24,010 --> 00:01:34,847
+Both Type-1 and Interval Type-2 share this identical rule base, verified to have zero monotonicity violations across all four thousand ninety-six rule pairs per stage.
+
+12
+00:01:35,850 --> 00:01:42,800
+Each input is divided into four overlapping linguistic terms: Low, Moderate, High, and Very High.
+
+13
+00:01:42,750 --> 00:01:51,337
+Unlike Type-1 single-value memberships, Interval Type-2 introduces a Footprint of Uncertainty between Upper and Lower Membership Functions.
+
+14
+00:01:51,337 --> 00:02:00,937
+From a diagnostic sweep over ten widths, delta equals six gave the optimal balance, yielding a mean Performance Grade interval width of fourteen point four points.
+
+15
+00:02:01,950 --> 00:02:07,100
+A key contribution of this work is decoupling the crisp decision from the uncertainty interval.
+
+16
+00:02:07,050 --> 00:02:12,350
+Pure Karnik-Mendel type-reduction can produce non-monotonic dips at discrete switch points.
+
+17
+00:02:12,350 --> 00:02:23,500
+Therefore, we compute the crisp grade using closed-form Nie-Tan averaging of the lower and upper firing strengths, while retaining Karnik-Mendel exclusively to compute the confidence interval y-L to y-R.
+
+18
+00:02:24,500 --> 00:02:30,262
+We validated both systems across six experiments on one thousand synthetic faculty profiles.
+
+19
+00:02:30,212 --> 00:02:40,375
+Type-1 and Interval Type-2 achieved nearly identical mean grades, eighty point zero two versus seventy-nine point one five, confirming rubric fidelity.
+
+20
+00:02:40,375 --> 00:02:46,187
+Research Contribution strongly leads output correlation at r equals zero point eight five eight.
+
+21
+00:02:46,187 --> 00:02:53,450
+Across ten extreme edge cases, the Interval Type-2 confidence band captured the expected output in nine out of ten cases.
+
+22
+00:02:54,460 --> 00:03:07,472
+To test noise robustness, we ran a Monte Carlo study across forty, thirty, twenty, and ten decibel signal-to-noise ratios with fifty realizations per profile, totaling two hundred thousand evaluations.
+
+23
+00:03:07,422 --> 00:03:22,122
+Interval Type-2 beat Type-1 at every noise level, reducing Root Mean Squared Error by eleven point six percent under realistic twenty decibel noise and twelve point zero percent at ten decibels, with p less than zero point zero zero one.
+
+24
+00:03:23,130 --> 00:03:34,742
+Finally, our framework offers glass-box explainability without post-hoc tools, reporting membership degrees, fired rules, uncertainty bounds, and natural-language justifications.
+
+25
+00:03:34,692 --> 00:03:42,817
+Both MATLAB validation scripts and the live Python Flask web application are open-source and publicly deployed for reproducibility.
+
+26
+00:03:42,817 --> 00:03:43,705
+Thank you.
